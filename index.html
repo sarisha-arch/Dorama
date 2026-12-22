@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111622">
+  <meta name="description" content="Dorama. Interaktywna opowieść o Sarze, głosie z przyszłości i ostatnim dzwonie.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111622'/%3E%3Cpath d='M32 6C50 26 52 41 32 56C12 41 14 26 32 6Z' fill='none' stroke='%23e8bd92' stroke-width='3'/%3E%3Cpath d='M32 17V46M24 28V37M40 25V39' stroke='%23e8bd92' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <title>Dorama · Wróć przed ostatnim dzwonem</title>
+  <script defer src="./story.js"></script>
+  <script defer src="./soundtrack.js"></script>
+  <script defer src="./voice-map.js"></script>
+  <script defer src="./game.js"></script>
+</head>
+<body data-view="home" data-scene="cover">
+<svg class="symbol-library" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="sigil" viewBox="0 0 32 40"><path d="M16 2C29 16 31 26 16 38C1 26 3 16 16 2Z" fill="none" stroke="currentColor"/><path d="M16 9v22M11 19v6M21 16v9M2 21H0m32 0h-2" stroke="currentColor" stroke-width="1.5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="sliders" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></g></symbol>
+<symbol id="home-ico" viewBox="0 0 24 24"><path d="m3 11 9-7 9 7M6 9v11h12V9M10 20v-6h4v6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="journal-ico" viewBox="0 0 24 24"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a2 2 0 0 1-2-2V6a2 2 0 0 1 1-2zm-1 13a3 3 0 0 1 2-1h13M8 8h7m-7 3h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></symbol>
+</defs></svg>
+<div id="scene" aria-hidden="true"></div>
+<div class="atmosphere" aria-hidden="true"><div class="halo"></div><i class="mote m1"></i><i class="mote m2"></i><i class="mote m3"></i><i class="mote m4"></i><i class="mote m5"></i><i class="mote m6"></i><div class="candles"><i></i><i></i><i></i></div></div>
+
+<header class="topbar"><div class="brand"><svg class="brand-sigil" aria-hidden="true"><use href="#sigil"/></svg><span>DORAMA</span></div>
+<div class="tools"><button id="home-btn" class="icon-tool play-tool" aria-label="Menu główne" title="Menu główne"><svg aria-hidden="true"><use href="#home-ico"/></svg></button><button id="history-btn" class="icon-tool play-tool" aria-label="Dziennik historii" title="Dziennik historii"><svg aria-hidden="true"><use href="#journal-ico"/></svg></button><button id="settings-btn" class="icon-tool" aria-label="Ustawienia gry" title="Ustawienia"><svg aria-hidden="true"><use href="#sliders"/></svg></button></div></header>
+
+<main>
+<section id="home" aria-labelledby="game-title">
+  <div class="cover-content">
+    <p class="kicker"><span class="kicker-rule"></span> POWIEŚĆ WIZUALNA <span class="diamond">◆</span> ODCINEK 01</p>
+    <h1 id="game-title">Dorama</h1>
+    <h2 class="episode-title">Wróć przed ostatnim dzwonem</h2>
+    <p class="blurb">W szkolnym radiowęźle Sara słyszy własny głos. To nagranie powstanie dopiero jutro.</p>
+    <div class="home-actions"><button class="primary" id="continue-game" hidden>Wznów grę <svg aria-hidden="true"><use href="#arrow"/></svg></button><button class="primary" id="new-game">Rozpocznij odcinek <svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
+    <p class="save-hint"><span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> Automatyczny zapis na tym urządzeniu</p>
+  </div>
+</section>
+<section id="play" aria-label="Odcinek pierwszy" hidden>
+  <div class="location-tag"><span class="beacon" aria-hidden="true"></span><span id="place"></span></div>
+  <div class="dialogue-card">
+    <div class="speaker-row"><span class="portrait" aria-hidden="true"></span><div class="nameband"><span class="chapter-mark">ODCINEK I</span><h2 id="speaker"></h2></div><span class="speaker-ornament" aria-hidden="true">✦</span></div>
+    <p id="ending" class="ending" hidden></p>
+    <p id="line" aria-live="polite" tabindex="-1"></p>
+    <div class="story-controls"><div id="choices" aria-label="Dostępne decyzje"></div><button class="primary" id="next"><span data-next-label>Dalej</span> <svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
+    <p id="save-status" role="status"></p>
+  </div>
+</section>
+</main>
+<dialog id="settings" aria-labelledby="settings-title"><div class="dialog-inner"><div class="sheet-head"><div><p class="kicker">DORAMA · PANEL GRY</p><h2 id="settings-title">Ustawienia</h2></div><button id="settings-close" class="close" aria-label="Zamknij ustawienia">×</button></div>
+<label class="row"><span>Muzyka w tle<small>Oryginalna ścieżka odcinka</small></span><input id="music" type="checkbox" class="switch"></label>
+<label class="row"><span>Głosy bohaterów<small>Dialogi z napisami</small></span><input id="voice" type="checkbox" class="switch"></label>
+<label class="select-label" for="voice-select">Głos do odczytu</label><select id="voice-select"></select><p class="help" id="voice-note"></p>
+<label class="row"><span>Ogranicz animacje<small>Spokojny obraz bez migotania</small></span><input id="reduce-motion" type="checkbox" class="switch"></label></div></dialog>
+<dialog id="history" aria-labelledby="history-title"><div class="dialog-inner"><div class="sheet-head"><div><p class="kicker">DORAMA · ZAPIS ODCINKA</p><h2 id="history-title">Dziennik</h2></div><button id="history-close" class="close" aria-label="Zamknij dziennik">×</button></div><ol id="history-list"></ol></div></dialog>
+<dialog id="restart-dialog" aria-labelledby="restart-title"><div class="dialog-inner"><p class="kicker">DORAMA · NOWA GRA</p><h2 id="restart-title">Zacząć od początku?</h2><p>Nowa rozgrywka zastąpi Twój obecny zapis i dotychczasowe wybory.</p><div class="dialog-actions"><button id="restart-no" class="secondary">Zachowaj zapis</button><button id="restart-yes" class="primary">Zacznij od nowa</button></div></div></dialog>
+<noscript><p class="no-script">Aby zagrać w Doramę, włącz JavaScript w przeglądarce.</p></noscript>
+</body></html>
